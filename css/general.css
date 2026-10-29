@@ -15,6 +15,12 @@
     --border: #DCE2E8;
 }
 
+body {
+    min-height: 100vh; /*Se le dice que ocupe como minimo todo el height de la pantalla, para que pueda utilizar flex*/
+    display: flex;
+    flex-direction: column; /*Se le dice que lo coloque de forma vertical para que cada uno este encima del otro*/
+}
+
 header {
     height: 80px;
     width: 100%;
@@ -137,6 +143,7 @@ main {
     display: flex;
     justify-content: center;
     margin-bottom: 50px;
+    flex: 1; /*Se le añade flex 1 para que ocupe el espacio disponible el main*/
 }
 
 .container-main {
