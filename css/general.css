@@ -84,13 +84,14 @@ header {
     }
 }
 
-@media (width < 450px) {
-    h1 {
-        font-size: 1.2rem;
+@media (width < 450px) {ç
+
+    p {
+        font-size: 0.9rem;
     }
 
-    .nav-list li a{
-        font-size: 0.8rem;
+    h1 {
+        font-size: 1.2rem;
     }
 
     header {
@@ -101,9 +102,18 @@ header {
         min-height: 3.5rem;
     }
 
-    p {
-        font-size: 0.7rem;
+    .nav-list {
+        gap: 1rem;
     }
+
+    .nav-list li a{
+        font-size: 0.9rem;
+    }
+
+    .footer-container {
+        padding-left: 0.5rem;
+    }
+
 }
 
 .cal-anio {
