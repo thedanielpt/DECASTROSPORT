@@ -5,7 +5,7 @@
 //Rellena el calendario con la fecha de hoy en dias, mes y año
 function cargarCalendario(){
     const date = new Date();
-    const meses = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+    const meses = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 
     document.querySelector(".cal-anio").innerHTML = date.getFullYear();
     document.querySelector(".cal-mes").innerHTML = meses[date.getMonth()];
@@ -177,14 +177,14 @@ function colorearRangoDeEdad(edad){
 
 function autorellenarTablaMorning(){
 
-    let horario = ["9:00-11:00", "11:00-13:00", "13:00-15:00"];
+    let horario = ["9:00 - 11:00", "11:00 - 13:00", "13:00 - 15:00"];
 
     const celdasTbody = document.querySelectorAll(".tabla-morning thead tr th");
 
     //Se le pone -1 ya que la hora tambien cuenta, por lo tanto, se hara como si no contase el th de hora
     const numeroCeldasCabecera = celdasTbody.length -1; 
 
-    let mostrar = "abierta";
+    const mostrar = window.innerWidth < 450 ? "✓" : "Open";
 
     const tbody = document.querySelector(".tabla-morning tbody");
 
@@ -212,16 +212,18 @@ function autorellenarTablaMorning(){
 
 function autorellenarTablaAfternoon(){
 
-    let horario = ["16:00-17:00", "17:00-18:00", "18:00-19:00", "19:00-20:00", "20:00-21:00"];
+    let horario = ["16:00 - 17:00", "17:00 - 18:00", "18:00 - 19:00", "19:00 - 20:00", "20:00 - 21:00"];
 
     const celdasTbody = document.querySelectorAll(".tabla-afternoon thead tr th");
 
     //Se le pone -1 ya que la hora tambien cuenta, por lo tanto, se hara como si no contase el th de hora
-    const numeroCeldasCabecera = celdasTbody.length -1; 
+    const numeroCeldasCabecera = celdasTbody.length -1;
 
-    let mostrar = "abierta";
+    const mostrar = window.innerWidth < 450 ? "✓" : "Open";
 
     const tbody = document.querySelector(".tabla-afternoon tbody");
+
+    tbody.replaceChildren();
 
     if (tbody){
         horario.forEach(horario =>{
@@ -263,7 +265,7 @@ function validarForm() {
 }
 
 function main(){
-    cargarCalendario();
+    screen.width <= 450 ? cargarCalendario() : "";
     autorellenarTablaMorning();
     autorellenarTablaAfternoon();
 }

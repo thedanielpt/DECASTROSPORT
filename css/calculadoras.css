@@ -24,6 +24,12 @@
     margin-bottom: 20px;
 }
 
+@media (width < 450px) {
+    .section-calculators {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 /*CALCULADORAS*/
 
