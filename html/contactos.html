@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/general.css">
+    <!--Se concecta a este archivo, para utilizar el css de los botones-->
+    <link rel="stylesheet" href="../css/calculadoras.css">
+    <link rel="stylesheet" href="../css/contactos.css">
+    <title>Contactos</title>
+</head>
+<body>
+    <header>
+        <div class="container-header">
+
+            <nav class="navbar">
+
+                <a href="index.html"><h1>Decastro <span class="navbar-title">SPORTS</span></h1></a>
+
+                <div class="navbar-menu">
+                    <ul class="nav-list">
+                        <li><a href="index.html">HOME</a></li>
+
+                        <li><a href="calculadoras.html">UTILIDADES</a></li>
+
+                        <li><a href="contactos.html">CONTACTO</a></li>
+                    </ul>
+
+                    <!-- Solo puede poner textos, no le puedes meter cajas-->
+                    <time class="mini-calendario" id="mini-calendario" datetime="">
+                        <span class="cal-anio">AAAA</span>
+                        <span class="cal-dia">--</span>
+                        <span class="cal-mes">mes</span>
+                    </time>
+                </div>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+        <div class="container-main">
+            <aside class="asid-column">
+
+                <h3>Dirección</h3>
+
+                <ul class="asid-list-left">
+                    <li><a href="">Polideportivo Municipal</a></li>
+
+                    <li><a href="">Calle del Deporto, 4</a></li>
+
+                    <li><a href="">horario oficina: 17:00-20:00</a></li>
+                </ul>
+            </aside>
+
+            <section class="main-information">
+                <article>
+                    <h2>Contacta con nosotros</h2>
+                    <form action="contactos.html" class="form-contactos">
+                        
+                        <div class="form-div">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" name="nombre" placeholder="Ejem: Daniel Pamies" minlength="2" required>
+                        </div>
+                        
+                        <div class="form-div">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" name="correo" placeholder="Ejem: ejemplo@Decastro.com" required>
+                        </div>
+                        
+                        <div class="form-div">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea name="mensaje" id="form-mensaje" placeholder="Escribe tu consulta" required></textarea>
+                        </div>
+
+                        <p id="mensaje-informativo"></p>
+
+                        <input type="button" value="Enviar" class="form-button" onclick="validarForm()">
+                    </form>
+                </article>
+            </section>
+
+            <aside class="asid-column">
+                
+                <h3>Redes sociales</h3>
+                
+                <ul class="asid-list-right">
+
+                    <li><a href="calculadoras.html">Instagram</a></li>
+
+                    <li><a href="calculadoras.html">Twitter / X</a></li>
+
+                    <li><a href="calculadoras.html">Facebook</a></li>
+
+                </ul>
+                
+            </aside>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-container">
+            <h4>Asociación deportiva DeCastro SPORTS</h4>
+            <p>Web desarrollada por: Daniel pamies Teruel</p>
+            <p><a href="aviso_legal.html" class="legal-link">Aviso legal</a> --- se abrira en una ventana sin barras de scroll ni de menu</p>
+        </div>
+    </footer>
+    <script src="../scripts/index.js"></script>
+</body>
+</html>
