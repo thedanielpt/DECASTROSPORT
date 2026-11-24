@@ -1,5 +1,8 @@
 //Calendario
 
+import { insertarHeader } from "./vista/header.js";
+import { insertarFooter } from "./vista/footer.js";
+
 //const { createElement } = require("react");
 
 //Rellena el calendario con la fecha de hoy en dias, mes y año
@@ -265,9 +268,18 @@ function validarForm() {
 }
 
 function main(){
+    //Cargar header y footer
+    insertarFooter();
+    insertarHeader();
+
+    //Calendario
     screen.width <= 450 ? cargarCalendario() : "";
+    
+    //Rellenar las tablas
     autorellenarTablaMorning();
     autorellenarTablaAfternoon();
+
+
 }
 
 main();
