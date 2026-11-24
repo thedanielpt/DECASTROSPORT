@@ -1,7 +1,17 @@
-//Calendario
-
+//Imports utilizados
 import { insertarHeader } from "./vista/header.js";
 import { insertarFooter } from "./vista/footer.js";
+
+// MAPA DE DEPENDENCIAS (la flecha significa "importa de"):
+//  *
+//  *      main.js ──┬──► controlador ──► modelo ──► utils
+//  *                ├──► vista ────────► modelo
+//  *                │        └─────────► utils
+//  *                └──► demo ─────────► modelo, utils
+//  *
+//  *      (No hay ninguna flecha entre vista y controlador.)
+
+//Calendario
 
 //const { createElement } = require("react");
 
@@ -273,7 +283,7 @@ function main(){
     insertarHeader();
 
     //Calendario
-    screen.width <= 450 ? cargarCalendario() : "";
+    cargarCalendario();
     
     //Rellenar las tablas
     autorellenarTablaMorning();
