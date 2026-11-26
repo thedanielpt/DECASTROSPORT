@@ -40,3 +40,28 @@ export const DATOS_API = [
   // 9 · RECHAZADO: ni siquiera es un objeto
   null,
 ];
+
+/*** DATOS DEL CALENDARIO ***/
+
+export const MESES = [
+    "Ene", "Feb", "Mar",
+    "Abr", "May", "Jun",
+    "Jul", "Ago", "Sep",
+    "Oct", "Nov", "Dic"
+];
+
+/*** DATOS DE HORARIOS ***/
+
+export const HORARIO_MORNING = [
+    "9:00 - 11:00",
+    "11:00 - 13:00",
+    "13:00 - 15:00"
+];
+
+export const HORARIO_AFTERNOON = [
+    "16:00 - 17:00",
+    "17:00 - 18:00",
+    "18:00 - 19:00",
+    "19:00 - 20:00",
+    "20:00 - 21:00"
+];
