@@ -30,3 +30,18 @@ export function obtenerStockDisponible(producto) {
 
     return producto.stock - cantidad;
 }
+
+/*** QUITAR PRODUCTO ***/
+
+export function quitarProducto(sku) {
+
+    carrito.quitar(sku);
+}
+
+
+/*** VACIAR CARRITO ***/
+
+export function vaciarCarrito() {
+
+    carrito.vaciar();
+}

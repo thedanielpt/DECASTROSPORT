@@ -1,11 +1,11 @@
 import { obtenerCatalogo } from "../controlador/catalogoControlador.js";
-import { agregarProducto, obtenerStockDisponible } from "../controlador/carritoController.js";
+
+import { agregarProducto, obtenerStockDisponible, vaciarCarrito
+    } from "../controlador/carritoController.js";
+
 import { pintarCarrito } from "./carritoVista.js";
 
-import {
-    formatearMoneda,
-    ProductoRebajado
-} from "../modelo/modelo.js";
+import { formatearMoneda, ProductoRebajado } from "../modelo/modelo.js";
 
 
 /*** PINTAR PRODUCTOS ***/
@@ -18,11 +18,13 @@ export function pintarCatalogo(catalogo) {
         return;
     }
 
+    const posicionScroll = lista.scrollTop;
+
     lista.innerHTML = "";
 
     for (const producto of catalogo) {
 
-        // Crear card
+        // Contenedor
         const li = document.createElement("li");
         li.className = "producto-card";
 
@@ -37,26 +39,38 @@ export function pintarCatalogo(catalogo) {
         // Precio
         const precio = document.createElement("p");
         precio.className = "producto-precio";
-        precio.textContent = formatearMoneda(producto.precioConIVA());
+
+        precio.textContent =
+            formatearMoneda(producto.precioConIVA());
 
         // Descuento
         if (producto instanceof ProductoRebajado) {
 
-            precio.textContent += ` (-${producto.descuento * 100} %)`;
+            precio.textContent +=
+                ` (-${producto.descuento * 100} %)`;
         }
 
-        // Stock
+        // Stock disponible
+        const disponible = obtenerStockDisponible(producto);
+
         const stock = document.createElement("p");
         stock.className = "producto-stock";
-        stock.textContent = "Stock: " + obtenerStockDisponible(producto);
+        stock.textContent = "Stock: " + disponible;
 
-        // Botón
+        if (disponible <= 0) {
+
+            stock.textContent = "Agotado";
+            stock.style.color = "#B42318";
+        }
+
+        // Botón añadir
         const boton = document.createElement("button");
+
         boton.type = "button";
         boton.className = "producto-boton";
         boton.textContent = "Añadir";
 
-        boton.disabled = obtenerStockDisponible(producto) <= 0;
+        boton.disabled = disponible <= 0;
 
         boton.addEventListener("click", () => {
 
@@ -64,19 +78,7 @@ export function pintarCatalogo(catalogo) {
 
                 agregarProducto(producto);
 
-                pintarCarrito();
-
-                const disponible = obtenerStockDisponible(producto);
-
-                stock.textContent = "Stock: " + disponible;
-
-                boton.disabled = disponible <= 0;
-
-                if (disponible <= 0) {
-
-                    stock.textContent = "Agotado";
-                    stock.style.color = "#B42318";
-                }
+                actualizarTienda(catalogo);
 
             } catch (error) {
 
@@ -84,7 +86,7 @@ export function pintarCatalogo(catalogo) {
             }
         });
 
-        // Añadir elementos a la card
+        // Añadir elementos
         li.appendChild(nombre);
         li.appendChild(sku);
         li.appendChild(precio);
@@ -93,6 +95,18 @@ export function pintarCatalogo(catalogo) {
 
         lista.appendChild(li);
     }
+
+    lista.scrollTop = posicionScroll;
+}
+
+
+/*** ACTUALIZAR TIENDA ***/
+
+function actualizarTienda(catalogo) {
+
+    pintarCatalogo(catalogo);
+
+    pintarCarrito(() => actualizarTienda(catalogo));
 }
 
 
@@ -100,8 +114,20 @@ export function pintarCatalogo(catalogo) {
 
 export function cargarTienda() {
 
-    const { validos } = obtenerCatalogo();
+    const { validos: catalogo } = obtenerCatalogo();
 
-    pintarCatalogo(validos);
-    pintarCarrito();
+    const btn_vaciar = document.getElementById("vaciar");
+
+    if (!btn_vaciar) {
+        throw new Error("No se pudo obtener el botón vaciar");
+    }
+
+    btn_vaciar.addEventListener("click", () => {
+
+        vaciarCarrito();
+
+        actualizarTienda(catalogo);
+    });
+
+    actualizarTienda(catalogo);
 }
