@@ -30,6 +30,10 @@ import {
 // Formulario
 import { mostrarValidacionForm } from "./vista/formularioVista.js";
 
+const btn_IMC = document.getElementById("btn-IMC");
+const btn_FMC = document.getElementById("btn-FMC");
+const btn_edad = document.getElementById("btn-edad");
+
 function main() {
 
     // Cargar header y footer
@@ -45,24 +49,32 @@ function main() {
 
     /*** EVENTOS DE LAS CALCULADORAS ***/
 
-    document.getElementById("btn-IMC")
-        ?.addEventListener("click", mostrarIMC);
+    if (!btn_IMC){
+        throw new Error("No se pudo obtener el btn_IMC");
+    }
 
-    document.getElementById("btn-FMC")
-        ?.addEventListener("click", mostrarFMC);
+    btn_IMC.addEventListener("click", mostrarIMC);
 
-    document.getElementById("btn-edad")
-        ?.addEventListener("click", mostrarEdad);
+    if (!btn_FMC){
+        throw new Error("No se pudo obtener el btn_FMC");
+    }
+
+    btn_FMC.addEventListener("click", mostrarFMC);
+
+    if (!btn_edad){
+        throw new Error("No se pudo obtener el btn_edad");
+    }
+
+    btn_edad.addEventListener("click", mostrarEdad);
 
     /*** EVENTO DEL FORMULARIO ***/
 
-    document.getElementById("form-contacto")
-        ?.addEventListener("submit", (event) => {
+    document.getElementById("form-contacto")?.addEventListener("submit", (event) => {
 
-            if (!mostrarValidacionForm()) {
-                event.preventDefault();
-            }
-        });
+        if (!mostrarValidacionForm()) {
+            event.preventDefault();
+        }
+    });
 }
 
 main();

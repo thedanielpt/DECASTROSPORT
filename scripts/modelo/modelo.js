@@ -23,7 +23,7 @@ function exigirTexto(campo, valor, longitudMinima = 2) {
 }
 function exigirNumeroNoNegativo(campo, valor) {
   // TODO 1B: typeof number, Number.isFinite(valor) y valor >= 0.
-    if (typeof valor != "Number" || !Number.isFinite(valor) || valor < 0){
+    if (typeof valor !== "number" || !Number.isFinite(valor) || valor < 0){
       throw new ErrorValidacion(campo, `${campo} es un numero negativo`);
     }
 }
@@ -37,7 +37,7 @@ function exigirEnteroPositivo(campo, valor) {
 }
 function exigirEnteroNoNegativo(campo, valor) {
   // TODO 1D: Number.isInteger(valor) y valor >= 0.
-  if (Number.isInteger(valor) || valor < 0){
+  if (!Number.isInteger(valor) || valor < 0){
     throw new ErrorValidacion(campo, `${campo}, es un numero negativo`);
   }
 
@@ -51,19 +51,16 @@ export class Producto {
   constructor({ sku, nombre, precio, stock = 0 }) {
     
     // TODO 2A: comprobar PATRON_SKU.test(sku) y guardar #sku.
-    if(typeof sku != "string" || PATRON_SKU.test(sku)){
+    if(typeof sku !== "string" || !PATRON_SKU.test(sku)){
       throw new ErrorValidacion("sku", `${sku} no es valida`)
-    }
-    if (exigirEnteroNoNegativo("stock", stock)){
-      throw new ErrorValidacion("stock", `${stock} no es valida`)
     }
     this.#sku = sku;
     // TODO 2B: asignar this.nombre y this.precio para pasar por los setters.
     this.nombre = nombre;
     this.precio = precio;
-    this.#stock = stock;
     // TODO 2C: validar stock y guardar #stock.
-    
+    exigirEnteroNoNegativo("stock", stock);
+    this.#stock = stock; 
   }
   get sku() { return this.#sku; }
   get nombre() { return this.#nombre; }
@@ -93,9 +90,9 @@ export class Producto {
   }
   retirar(cantidad) {
     // TODO 2H: validar; si no hay stock, ErrorValidacion('stock', mensaje); si hay, restar.
-    exigirEnteroNoNegativo("stock", cantidad);
+    exigirEnteroPositivo("stock", cantidad);
 
-    if (this.hayStock(cantidad)) {
+    if (!this.hayStock(cantidad)) {
       throw new ErrorValidacion("stock", `No se puede retirar, porque no hay stock suficiente disponible`)
     };
 
@@ -107,7 +104,8 @@ export class Producto {
   }
   resumen() {
     // TODO 2J: devolver texto con nombre, sku y formatearMoneda(this.precioConIVA()).
-    return `Nombre del producto: ${this.#nombre} \n SKU del producto: ${this.#sku} \n Precio del producto: ${formatearMoneda(this.precioConIVA())}`;
+    return `Nombre del producto: ${this.#nombre} \n SKU del producto: ${this.#sku} \n 
+    Precio del producto: ${formatearMoneda(this.precioConIVA())}`;
   }
   toJSON() {
     // TODO 2K: devolver objeto literal con sku, nombre, precio y stock.
@@ -122,11 +120,14 @@ export class ProductoRebajado extends Producto {
     super(datos);
     // TODO 3A: validar descuento > 0 y <= CONFIG.descuentoMaximo, finito; guardar #descuento.
     const { descuento } = datos;
-    if(typeof Number !== "number" || !Number.isFinite(descuento) || descuento > 0 || descuento <= CONFIG.descuentoMaximo){
-      throw new ErrorValidacion("Descuento", 'El descuento no es valido ');
+
+    if (typeof descuento !== "number" ||!Number.isFinite(descuento) || descuento <= 0 ||
+        descuento > CONFIG.descuentoMaximo) {
+
+        throw new ErrorValidacion("descuento", "El descuento no es valido");
     }
 
-    this.#descuento
+    this.#descuento = descuento;
   }
   get descuento() { return this.#descuento; }
   precioConIVA() {
@@ -135,7 +136,7 @@ export class ProductoRebajado extends Producto {
   }
   resumen() {
     // TODO 3C: ampliar super.resumen() con [-15 %] (según descuento).
-    return super.resumen() + `[${this.#descuento}]`;
+    return super.resumen() + ` [-${this.#descuento * 100} %]`;
   }
   toJSON() {
     // TODO 3D: devolver {...super.toJSON(), descuento: this.#descuento}.
@@ -148,44 +149,127 @@ export class Carrito {
   #lineas = [];
   #buscarLinea(sku) {
     // TODO 4A: find sobre #lineas, comparando producto.sku.
+    return this.#lineas.find(linea => linea.producto.sku === sku);
   }
   agregar(producto, cantidad = 1) {
+    
     // TODO 4B: validar instanceof Producto y cantidad positiva.
+    if (!(producto instanceof Producto)){
+      throw new ErrorValidacion("producto", "El producto no es valido");
+    }
+    
+    exigirEnteroPositivo("cantidad", cantidad);
+
+    const linea = this.#buscarLinea(producto.sku);
+
     // TODO 4C: sumar cantidad existente, comprobar stock TOTAL, actualizar o push.
+    let cantidadTotal = cantidad;
+
+  if (linea) {
+      cantidadTotal += linea.cantidad;
+  }
+
+  const productoActual = linea ? linea.producto : producto;
+
+  if (!productoActual.hayStock(cantidadTotal)) {
+      throw new ErrorValidacion("stock", "No hay stock suficiente");
+  }
+
+  if (linea) {
+      linea.cantidad = cantidadTotal;
+  } else {
+      this.#lineas.push({producto, cantidad});
+  }
   }
   quitar(sku) {
     // TODO 4D: findIndex y splice; si no existe, ErrorValidacion('sku', mensaje).
+    const indice = this.#lineas.findIndex(
+        linea => linea.producto.sku === sku
+    );
+
+    if (indice === -1) {
+        throw new ErrorValidacion("sku", "El producto no existe");
+    }
+
+    this.#lineas.splice(indice, 1);
   }
   vaciar() {
     // TODO 4E: dejar #lineas vacío.
+    this.#lineas = [];
   }
   get lineas() {
     // TODO 4F: copia del array Y de cada registro {producto, cantidad}.
-    return [];
+    return this.#lineas.map(linea => ({...linea}));
   }
   get unidades() {
     // TODO 4G: reduce sumando cantidades.
-    return 0;
+    return this.#lineas.reduce((acumulador, linea) => acumulador + linea.cantidad, 0);
   }
   get total() {
     // TODO 4H: reduce con producto.precioConIVA() * cantidad y redondear.
-    return 0;
+    return redondear( this.#lineas.reduce( (acumulador, linea) =>
+      acumulador + linea.producto.precioConIVA() * linea.cantidad, 0 ));
   }
   resumen() {
     // TODO 4I: si vacío '(carrito vacío)'; si no, líneas y TOTAL.
-    return '(carrito vacío)';
+    if (this.#lineas.length === 0) {
+        return "(carrito vacío)";
+    }
+
+    const texto = this.#lineas.map(linea =>
+        `${linea.producto.nombre} x ${linea.cantidad}: ${ formatearMoneda(
+              linea.producto.precioConIVA() * linea.cantidad) }` ).join("\n");
+
+    return texto + `\nTOTAL: ${formatearMoneda(this.total)}`;
   }
   confirmarCompra() {
     // TODO 4J: si vacío, error; PASADA 1 comprobar todas las líneas.
+    if (this.#lineas.length === 0) {
+        throw new ErrorValidacion("La cesta esta vacia");
+    }
+
+    // Primera pasada: comprobar stock
+    this.#lineas.forEach(linea => {
+
+        if (!linea.producto.hayStock(linea.cantidad)) {
+            throw new ErrorValidacion("stock", "No hay stock suficiente");
+        }
+
+    });
     // TODO 4K: guardar {unidades,total}; PASADA 2 retirar; vaciar y devolver resumen.
+
+    const resultado = {unidades: this.unidades,total: this.total};
+
+    // Segunda pasada: retirar stock
+    this.#lineas.forEach(linea => { linea.producto.retirar(linea.cantidad); });
+
+    this.vaciar();
+
+    return resultado;
   }
 }
 
 // PASO 5 · Datos API
 export function crearProducto(registroApi) {
   // TODO 5A: validar que sea objeto no null.
+  if (typeof registroApi !== "object" || registroApi === null ||
+    Array.isArray(registroApi)) {
+
+    throw new ErrorValidacion("registro", "Registro no válido");
+  }
   // TODO 5B: mapear name->nombre, price->precio, discount->descuento.
+  const datos = { sku: registroApi.sku, nombre: registroApi.name,
+    precio: registroApi.price, stock: registroApi.stock };
   // TODO 5C: devolver Producto o ProductoRebajado según exista discount.
+
+  if ("discount" in registroApi) {
+        return new ProductoRebajado({
+            ...datos,
+            descuento: registroApi.discount
+        });
+    }
+
+    return new Producto(datos);
 }
 export function construirCatalogo(registrosApi) {
   const validos = [];
@@ -194,5 +278,33 @@ export function construirCatalogo(registrosApi) {
   // TODO 5D: recorrer con forEach((registro, indice) => {...}).
   // TODO 5E: try/catch DENTRO; crearProducto, detectar duplicados, guardar válido.
   // TODO 5F: si ErrorValidacion, push {indice, sku, motivo}; si otro error, throw error.
+
+  registrosApi.forEach((registro, indice) => {
+
+    try {
+
+      const producto = crearProducto(registro);
+
+      if (skusVistos.has(producto.sku)) {
+          throw new ErrorValidacion("sku", "SKU duplicado");
+      }
+
+      skusVistos.add(producto.sku);
+
+      validos.push(producto);
+
+    } catch (error) {
+
+      if (!(error instanceof ErrorValidacion)) {
+          throw error;
+      }
+
+      rechazados.push({
+          indice: indice,
+          sku: registro?.sku ?? "(sin sku)",
+          motivo: error.message
+      });
+    }});
+    
   return { validos, rechazados };
 }
