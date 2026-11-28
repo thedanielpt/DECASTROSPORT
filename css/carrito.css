@@ -1,54 +1,132 @@
 /* ==============================
+   DISTRIBUCIÓN DE LA PÁGINA
+   ============================== */
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+header,
+footer {
+    flex-shrink: 0;
+}
+
+main {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==============================
    DISTRIBUCIÓN DE LA TIENDA
    ============================== */
 
 .rejilla {
     display: grid;
     grid-template-columns: 3fr 2fr;
-    align-items: start;
+    align-items: stretch;
     gap: 2rem;
+
     width: 100%;
+    flex: 1;
+    min-height: 0;
+
     margin-top: 30px;
+    margin-bottom: 20px;
+
     color: var(--navy);
 }
 
 .rejilla > * {
     min-width: 0;
+    min-height: 0;
 }
 
 .rejilla h2 {
     margin-bottom: 20px;
     padding-bottom: 10px;
     border-bottom: 2px solid var(--orange);
-}
-
-/* ==============================
-   CATÁLOGO CON SCROLL
-   ============================== */
-
-.rejilla > :first-child {
-    max-height: 600px;
-    overflow-y: auto;
-    padding: 15px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    flex-shrink: 0;
 }
 
 .rejilla ul {
     list-style: none;
 }
 
-.rejilla > :first-child::-webkit-scrollbar {
+/* ==============================
+   CONTENEDOR DEL CATÁLOGO
+   ============================== */
+
+.rejilla > :first-child {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+    overflow: hidden;
+
+    padding: 15px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* ==============================
+   CATÁLOGO CON SCROLL
+   ============================== */
+
+#catalogo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 10px;
+}
+
+#catalogo > li {
+    flex-shrink: 0;
+}
+
+/* ==============================
+   BARRAS DE SCROLL
+   ============================== */
+
+#catalogo,
+#lineas-carrito,
+#rechazados {
+    scrollbar-width: thin;
+    scrollbar-color: var(--navy) var(--border);
+}
+
+#catalogo::-webkit-scrollbar,
+#lineas-carrito::-webkit-scrollbar,
+#rechazados::-webkit-scrollbar {
     width: 7px;
 }
 
-.rejilla > :first-child::-webkit-scrollbar-thumb {
+#catalogo::-webkit-scrollbar-thumb,
+#lineas-carrito::-webkit-scrollbar-thumb,
+#rechazados::-webkit-scrollbar-thumb {
     background-color: var(--navy);
     border-radius: 5px;
 }
 
-.rejilla > :first-child::-webkit-scrollbar-track {
+#catalogo::-webkit-scrollbar-track,
+#lineas-carrito::-webkit-scrollbar-track,
+#rechazados::-webkit-scrollbar-track {
     background-color: var(--border);
 }
 
@@ -71,7 +149,8 @@
     transition: 0.2s;
 }
 
-.producto:hover {
+.producto:hover,
+.producto-card:hover {
     border-color: var(--orange);
 }
 
@@ -93,6 +172,48 @@
 
 .producto p {
     margin: 5px 0;
+}
+
+/* ==============================
+   TARJETAS DE PRODUCTOS
+   ============================== */
+
+.producto-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 20px;
+    align-items: center;
+
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    padding: 12px 16px;
+
+    transition: 0.2s;
+}
+
+.producto-card h3 {
+    grid-column: 1;
+    font-size: 18px;
+    color: var(--navy);
+}
+
+.producto-card p {
+    grid-column: 1;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.producto-card .producto-precio {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.producto-card .producto-stock {
+    color: var(--green);
+    font-size: 13px;
 }
 
 /* ==============================
@@ -138,23 +259,61 @@
     color: white;
 }
 
+/* Botón para añadir un producto */
+
+.producto-boton {
+    grid-column: 2;
+    grid-row: 1 / 5;
+
+    align-self: center;
+    margin: 0;
+    width: auto;
+
+    padding: 10px 16px;
+
+    background-color: var(--orange);
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.producto-boton:hover:not(:disabled) {
+    background-color: var(--navy);
+}
+
+.producto-boton:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
 /* ==============================
    CESTA DE LA COMPRA
    ============================== */
 
 .carrito {
-    position: sticky;
-    top: 20px;
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+    overflow: hidden;
 
     padding: 20px;
+
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
 }
 
-.carrito ul {
-    max-height: 350px;
+#lineas-carrito {
+    flex: 1;
+    min-height: 0;
+
     overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 10px;
 }
 
 /* Productos dentro de la cesta */
@@ -195,6 +354,8 @@
    ============================== */
 
 #total {
+    flex-shrink: 0;
+
     border-top: 2px solid var(--orange);
     padding-top: 20px;
     margin: 20px 0;
@@ -212,6 +373,8 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+
+    flex-shrink: 0;
 }
 
 .acciones button {
@@ -231,8 +394,11 @@
    ============================== */
 
 .estado {
+    flex-shrink: 0;
+
     color: var(--green);
     font-weight: bold;
+
     margin-top: 15px;
     padding: 10px;
 }
@@ -251,23 +417,28 @@
    PRODUCTOS RECHAZADOS
    ============================== */
 
-.main-information details,
 .rejilla details {
-    margin-top: 20px;
+    flex-shrink: 0;
+
+    margin-top: 15px;
     padding: 15px;
+
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
 }
 
-.main-information summary,
 .rejilla summary {
     cursor: pointer;
     font-weight: bold;
     color: var(--navy);
 }
 
-.main-information details li,
+#rechazados {
+    max-height: 120px;
+    overflow-y: auto;
+}
+
 .rejilla details li {
     padding: 10px 0;
     font-size: 0.9rem;
@@ -280,17 +451,31 @@
 
 @media (max-width: 850px) {
 
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    main {
+        overflow: visible;
+    }
+
     .rejilla {
         grid-template-columns: 1fr;
         gap: 1rem;
     }
 
-    .carrito {
-        position: static;
-    }
-
     .rejilla > :first-child {
         max-height: 450px;
+    }
+
+    .carrito {
+        min-height: 300px;
+    }
+
+    #lineas-carrito {
+        max-height: 300px;
     }
 }
 
@@ -306,5 +491,16 @@
 
     .linea {
         flex-wrap: wrap;
+    }
+
+    .producto-card {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .producto-boton {
+        grid-column: 1;
+        grid-row: auto;
+        width: 100%;
     }
 }
