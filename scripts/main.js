@@ -1,12 +1,3 @@
-// MAPA DE DEPENDENCIAS (la flecha significa "importa de"):
-//  *
-//  *      main.js ──┬──► controlador ──► modelo ──► utils
-//  *                ├──► vista ────────► modelo
-//  *                │        └─────────► utils
-//  *                └──► demo ─────────► modelo, utils
-//  *
-//  *      (No hay ninguna flecha entre vista y controlador.)
-
 // Componentes generales
 import { insertarHeader } from "./vista/header.js";
 import { insertarFooter } from "./vista/footer.js";
@@ -30,6 +21,9 @@ import {
 // Formulario
 import { mostrarValidacionForm } from "./vista/formularioVista.js";
 
+// Catálogo
+import { cargarTienda } from "./vista/catalogoVista.js";
+
 // Modelo
 import { construirCatalogo } from "./modelo/modelo.js";
 import { DATOS_API } from "./modelo/datos.js";
@@ -37,42 +31,58 @@ import { DATOS_API } from "./modelo/datos.js";
 // Demostraciones
 import { ejecutarDemostracion } from "./demo.js";
 
+
+// Variables
 const btn_IMC = document.getElementById("btn-IMC");
 const btn_FMC = document.getElementById("btn-FMC");
 const btn_edad = document.getElementById("btn-edad");
 
+
 function main() {
 
-    // Cargar header y footer
+    // Componentes comunes
     insertarFooter();
     insertarHeader();
-
-    // Calendario
     cargarCalendario();
 
-    // Rellenar las tablas
-    autorellenarTablaMorning();
-    autorellenarTablaAfternoon();
+    const pagina = document.body.id;
 
-    /*** EVENTOS DE LAS CALCULADORAS ***/
+    switch (pagina) {
 
-    if (!btn_IMC){
-        throw new Error("No se pudo obtener el btn_IMC");
+        case "pagina-calculadoras":
+
+            // Rellenar las tablas
+            autorellenarTablaMorning();
+            autorellenarTablaAfternoon();
+
+            // Eventos de las calculadoras
+
+            if (!btn_IMC) {
+                throw new Error("No se pudo obtener el btn_IMC");
+            }
+
+            btn_IMC.addEventListener("click", mostrarIMC);
+
+            if (!btn_FMC) {
+                throw new Error("No se pudo obtener el btn_FMC");
+            }
+
+            btn_FMC.addEventListener("click", mostrarFMC);
+
+            if (!btn_edad) {
+                throw new Error("No se pudo obtener el btn_edad");
+            }
+
+            btn_edad.addEventListener("click", mostrarEdad);
+
+            break;
+
+        case "pagina-carrito":
+
+            cargarTienda();
+
+            break;
     }
-
-    btn_IMC.addEventListener("click", mostrarIMC);
-
-    if (!btn_FMC){
-        throw new Error("No se pudo obtener el btn_FMC");
-    }
-
-    btn_FMC.addEventListener("click", mostrarFMC);
-
-    if (!btn_edad){
-        throw new Error("No se pudo obtener el btn_edad");
-    }
-
-    btn_edad.addEventListener("click", mostrarEdad);
 
     /*** EVENTO DEL FORMULARIO ***/
 
@@ -82,15 +92,18 @@ function main() {
             event.preventDefault();
         }
     });
-    
 }
 
+
 function ejecutarPruebas() {
-    const { validos: catalogo, rechazados } = construirCatalogo(DATOS_API);
+
+    const { validos: catalogo, rechazados } =
+        construirCatalogo(DATOS_API);
 
     ejecutarDemostracion({ catalogo, rechazados });
 }
 
-ejecutarPruebas();
 
-//main();
+// ejecutarPruebas();
+
+main();
