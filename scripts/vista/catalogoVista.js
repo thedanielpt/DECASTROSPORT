@@ -1,11 +1,21 @@
 import { obtenerCatalogo } from "../controlador/catalogoControlador.js";
 
-import { agregarProducto, obtenerStockDisponible, vaciarCarrito
-    } from "../controlador/carritoController.js";
+import {
+    agregarProducto,
+    obtenerStockDisponible,
+    vaciarCarrito,
+    confirmarCompra
+} from "../controlador/carritoController.js";
 
-import { pintarCarrito } from "./carritoVista.js";
+import {
+    pintarCarrito,
+    mostrarEstado
+} from "./carritoVista.js";
 
-import { formatearMoneda, ProductoRebajado } from "../modelo/modelo.js";
+import {
+    formatearMoneda,
+    ProductoRebajado
+} from "../modelo/modelo.js";
 
 
 /*** PINTAR PRODUCTOS ***/
@@ -76,13 +86,15 @@ export function pintarCatalogo(catalogo) {
 
             try {
 
-                agregarProducto(producto);
+                const mensaje = agregarProducto(producto);
 
                 actualizarTienda(catalogo);
 
+                mostrarEstado(mensaje);
+
             } catch (error) {
 
-                console.error(error.message);
+                mostrarEstado(error.message, true);
             }
         });
 
@@ -116,17 +128,49 @@ export function cargarTienda() {
 
     const { validos: catalogo } = obtenerCatalogo();
 
+    const btn_confirmar = document.getElementById("confirmar");
     const btn_vaciar = document.getElementById("vaciar");
+
+    if (!btn_confirmar) {
+        throw new Error("No se pudo obtener el botón confirmar");
+    }
 
     if (!btn_vaciar) {
         throw new Error("No se pudo obtener el botón vaciar");
     }
 
+    // Evento confirmar compra
+    btn_confirmar.addEventListener("click", () => {
+
+        try {
+
+            const mensaje = confirmarCompra();
+
+            actualizarTienda(catalogo);
+
+            mostrarEstado(mensaje);
+
+        } catch (error) {
+
+            mostrarEstado(error.message, true);
+        }
+    });
+
+    // Evento vaciar carrito
     btn_vaciar.addEventListener("click", () => {
 
-        vaciarCarrito();
+        try {
 
-        actualizarTienda(catalogo);
+            const mensaje = vaciarCarrito();
+
+            actualizarTienda(catalogo);
+
+            mostrarEstado(mensaje);
+
+        } catch (error) {
+
+            mostrarEstado(error.message, true);
+        }
     });
 
     actualizarTienda(catalogo);

@@ -1,4 +1,7 @@
-import { Carrito } from "../modelo/modelo.js";
+import {
+    Carrito,
+    formatearMoneda
+} from "../modelo/modelo.js";
 
 const carrito = new Carrito();
 
@@ -8,15 +11,18 @@ const carrito = new Carrito();
 export function agregarProducto(producto) {
 
     carrito.agregar(producto, 1);
+
+    return producto.nombre + " añadido al carrito";
 }
 
 
-/*** OBTENER PRODUCTOS DEL CARRITO ***/
+/*** OBTENER CARRITO ***/
 
 export function obtenerCarrito() {
 
     return carrito.lineas;
 }
+
 
 /*** OBTENER STOCK DISPONIBLE ***/
 
@@ -31,11 +37,14 @@ export function obtenerStockDisponible(producto) {
     return producto.stock - cantidad;
 }
 
+
 /*** QUITAR PRODUCTO ***/
 
 export function quitarProducto(sku) {
 
     carrito.quitar(sku);
+
+    return "Producto eliminado del carrito";
 }
 
 
@@ -44,4 +53,32 @@ export function quitarProducto(sku) {
 export function vaciarCarrito() {
 
     carrito.vaciar();
+
+    return "Carrito vaciado";
+}
+
+
+/*** OBTENER TOTAL ***/
+
+export function obtenerTotal() {
+
+    return carrito.total;
+}
+
+
+/*** OBTENER UNIDADES ***/
+
+export function obtenerUnidades() {
+
+    return carrito.unidades;
+}
+
+
+/*** CONFIRMAR COMPRA ***/
+
+export function confirmarCompra() {
+
+    const resultado = carrito.confirmarCompra();
+
+    return `Compra realizada: ${resultado.unidades} unidades. Total: ${formatearMoneda(resultado.total)}`;
 }
