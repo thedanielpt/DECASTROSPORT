@@ -1,0 +1,310 @@
+/* ==============================
+   DISTRIBUCIÓN DE LA TIENDA
+   ============================== */
+
+.rejilla {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+    gap: 2rem;
+    width: 100%;
+    margin-top: 30px;
+    color: var(--navy);
+}
+
+.rejilla > * {
+    min-width: 0;
+}
+
+.rejilla h2 {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--orange);
+}
+
+/* ==============================
+   CATÁLOGO CON SCROLL
+   ============================== */
+
+.rejilla > :first-child {
+    max-height: 600px;
+    overflow-y: auto;
+    padding: 15px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.rejilla ul {
+    list-style: none;
+}
+
+.rejilla > :first-child::-webkit-scrollbar {
+    width: 7px;
+}
+
+.rejilla > :first-child::-webkit-scrollbar-thumb {
+    background-color: var(--navy);
+    border-radius: 5px;
+}
+
+.rejilla > :first-child::-webkit-scrollbar-track {
+    background-color: var(--border);
+}
+
+/* ==============================
+   PRODUCTOS
+   ============================== */
+
+.producto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    padding: 20px;
+    margin-bottom: 15px;
+
+    transition: 0.2s;
+}
+
+.producto:hover {
+    border-color: var(--orange);
+}
+
+.producto__nombre {
+    color: var(--navy);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.producto__stock {
+    color: var(--green);
+    font-size: 0.9rem;
+}
+
+.producto__stock--agotado {
+    color: #B42318;
+    font-weight: bold;
+}
+
+.producto p {
+    margin: 5px 0;
+}
+
+/* ==============================
+   BOTONES
+   ============================== */
+
+.rejilla button {
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    background-color: var(--orange);
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.rejilla button:hover:not(:disabled) {
+    background-color: var(--navy);
+}
+
+.rejilla button:disabled {
+    background-color: var(--border);
+    color: var(--ink-soft);
+    cursor: not-allowed;
+}
+
+.rejilla button:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+}
+
+.rejilla .boton-secundario {
+    background-color: white;
+    color: var(--navy);
+    border: 1px solid var(--border);
+}
+
+.rejilla .boton-secundario:hover:not(:disabled) {
+    background-color: var(--navy);
+    color: white;
+}
+
+/* ==============================
+   CESTA DE LA COMPRA
+   ============================== */
+
+.carrito {
+    position: sticky;
+    top: 20px;
+
+    padding: 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.carrito ul {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+/* Productos dentro de la cesta */
+
+.linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.linea span:first-child {
+    flex: 1;
+}
+
+.linea__importe {
+    font-weight: bold;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+}
+
+.vacio {
+    color: var(--ink-soft);
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* ==============================
+   TOTAL DE LA COMPRA
+   ============================== */
+
+#total {
+    border-top: 2px solid var(--orange);
+    padding-top: 20px;
+    margin: 20px 0;
+
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+/* ==============================
+   ACCIONES DEL CARRITO
+   ============================== */
+
+.acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.acciones button {
+    width: 100%;
+}
+
+.acciones button:not(.boton-secundario):not(:disabled) {
+    background-color: var(--green);
+}
+
+.acciones button:not(.boton-secundario):hover:not(:disabled) {
+    background-color: var(--navy);
+}
+
+/* ==============================
+   MENSAJES
+   ============================== */
+
+.estado {
+    color: var(--green);
+    font-weight: bold;
+    margin-top: 15px;
+    padding: 10px;
+}
+
+.estado:empty {
+    display: none;
+}
+
+.estado--error {
+    color: #B42318;
+    background-color: #FDE8E8;
+    border-radius: 5px;
+}
+
+/* ==============================
+   PRODUCTOS RECHAZADOS
+   ============================== */
+
+.main-information details,
+.rejilla details {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.main-information summary,
+.rejilla summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.main-information details li,
+.rejilla details li {
+    padding: 10px 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media (max-width: 850px) {
+
+    .rejilla {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .carrito {
+        position: static;
+    }
+
+    .rejilla > :first-child {
+        max-height: 450px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .producto {
+        padding: 12px;
+    }
+
+    .carrito {
+        padding: 12px;
+    }
+
+    .linea {
+        flex-wrap: wrap;
+    }
+}

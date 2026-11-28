@@ -30,6 +30,13 @@ import {
 // Formulario
 import { mostrarValidacionForm } from "./vista/formularioVista.js";
 
+// Modelo
+import { construirCatalogo } from "./modelo/modelo.js";
+import { DATOS_API } from "./modelo/datos.js";
+
+// Demostraciones
+import { ejecutarDemostracion } from "./demo.js";
+
 const btn_IMC = document.getElementById("btn-IMC");
 const btn_FMC = document.getElementById("btn-FMC");
 const btn_edad = document.getElementById("btn-edad");
@@ -75,6 +82,15 @@ function main() {
             event.preventDefault();
         }
     });
+    
 }
 
-main();
+function ejecutarPruebas() {
+    const { validos: catalogo, rechazados } = construirCatalogo(DATOS_API);
+
+    ejecutarDemostracion({ catalogo, rechazados });
+}
+
+ejecutarPruebas();
+
+//main();

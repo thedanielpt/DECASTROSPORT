@@ -5,7 +5,8 @@ import { el } from "../utils/dom.js";
 const enlaces = [
     { pagina: "HOME", url: "index.html" },
     { pagina: "UTILIDADES", url: "calculadoras.html" },
-    { pagina: "CONTACTO", url: "contactos.html" }
+    { pagina: "CONTACTO", url: "contactos.html" },
+    {pagina: "CARRITO", url: "carrito.html"}
 ];
 
 export function insertarHeader() {
