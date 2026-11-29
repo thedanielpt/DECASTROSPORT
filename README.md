@@ -17,6 +17,7 @@ El proyecto está desarrollado siguiendo el patrón de arquitectura MVC
 - **Controlador:** gestiona las operaciones y coordina la lógica.
 - **Utils:** contiene funciones auxiliares reutilizables.
 
+```
 practica/
 ├── css/
 │   ├── calculadoras.css
@@ -60,6 +61,7 @@ practica/
 ├── package.json
 ├── pruebas.js
 └── README.md
+```
 
 ## Tecnologías utilizadas
 
