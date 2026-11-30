@@ -54,8 +54,11 @@ Completar **solo `modelo/modelo.js`** para que las pruebas del modelo pasen. La 
 
 ## Cierre (responde en 2–3 líneas)
 1. ¿Por qué un Carrito *tiene* productos pero no *es* un producto?
+Porque carrito es donde se ponen los productos para dpedir, osea que cumple otra funcion que producto.
 2. ¿Por qué validar stock en `agregar` no basta para `confirmarCompra`?
+Porque el stock puede cambiar después de agregar un producto, siempre hay que comprobar si hay suficiente stock para pedir.
 3. ¿Por qué un error de datos se registra, pero un bug debe propagarse?
+Para saber exactamente donde ha fallado, el bug tiene que pasar para saber que es lo que pasa para solucionarlo.
 
 ## Ampliación para casa
 Experimenta con `demo.js`, `this` y callbacks; explica `toJSON`; añade una prueba nueva. **No es obligatorio para completar los 90 minutos.**
